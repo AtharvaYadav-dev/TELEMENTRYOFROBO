@@ -4095,8 +4095,8 @@ export function RoboticArm3D({
         </div>
       </div>
 
-      {/* Top-Right [SHOWCASE MODES] Bar (hidden during Clean Recording Mode) */}
-      {!cleanRecordingMode && (
+      {/* Top-Right [SHOWCASE MODES] Bar (hidden during Clean HUD or Auto Demo) */}
+      {!cleanRecordingMode && !demoUi.active && (
         <div className="absolute top-3 right-3 flex flex-wrap items-center gap-1 rounded-md border border-[#1E293B] border-t-white/10 bg-[#111827]/88 p-1 shadow-lg backdrop-blur-md">
           <span className="px-1.5 font-mono text-[9px] font-semibold uppercase tracking-widest text-slate-400">
             SHOWCASE
@@ -4190,7 +4190,7 @@ export function RoboticArm3D({
         </div>
       )}
 
-      {!cleanRecordingMode && (clickIkEnabled || obstacleActive) && (
+      {!cleanRecordingMode && !demoUi.active && (clickIkEnabled || obstacleActive) && (
         <div className="pointer-events-none absolute top-14 right-3 rounded border border-[#1E293B] bg-[#111827]/85 px-2.5 py-1 font-mono text-[9.5px] text-slate-300 backdrop-blur-md">
           {clickIkEnabled && (
             <span className="text-pink-300">
@@ -4225,8 +4225,8 @@ export function RoboticArm3D({
         </div>
       )}
 
-      {/* Bottom-Left Camera Presets + FOLLOW TCP (hidden in Clean Recording Mode) */}
-      {!cleanRecordingMode && (
+      {/* Bottom-Left Camera Presets + FOLLOW TCP (hidden in Clean HUD or Auto Demo) */}
+      {!cleanRecordingMode && !demoUi.active && (
         <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded border border-[#1E293B] border-t-white/10 bg-[#111827]/85 p-1 backdrop-blur-md">
           <span className="px-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-500">
             CAM
@@ -4358,8 +4358,8 @@ export function RoboticArm3D({
         </div>
       )}
 
-      {/* Bottom-Right Gizmo Legend (hidden in Clean Recording Mode) */}
-      {!cleanRecordingMode && (
+      {/* Bottom-Right Gizmo Legend (hidden in Clean HUD or Auto Demo) */}
+      {!cleanRecordingMode && !demoUi.active && (
         <div className="pointer-events-none absolute bottom-3 right-3 rounded border border-[#1E293B] border-t-white/10 bg-[#111827]/80 px-2.5 py-1 font-mono text-[10px] text-slate-400 backdrop-blur-md">
           TCP AXES: <span className="text-red-400">X</span>{" "}
           <span className="text-emerald-400">Y</span>{" "}

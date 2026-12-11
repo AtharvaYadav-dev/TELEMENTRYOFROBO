@@ -158,6 +158,7 @@ export default function HomePage() {
     toggleAutoDemo,
     stopAutoDemo,
   } = useAutoDemoDirector({
+    setMode,
     setPreset,
     setSpeedMultiplier,
     setDualArmSync,
@@ -537,7 +538,7 @@ export default function HomePage() {
             />
           </div>
 
-          {!cleanRecordingMode && (
+          {!cleanRecordingMode && !demoUi.active && (
             <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-[#1E293B] bg-[#0B1120]/95 px-2.5 py-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-mono text-[9px] font-bold tracking-widest text-slate-400">

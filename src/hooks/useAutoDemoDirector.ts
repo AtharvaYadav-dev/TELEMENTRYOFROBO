@@ -20,6 +20,7 @@ export interface AutoDemoUiState {
 }
 
 interface DirectorCallbacks {
+  setMode: (m: "AUTO_TRAJECTORY" | "MANUAL_FK" | "SERIAL_BRIDGE") => void;
   setPreset: (p: "PICK_AND_PLACE" | "LASER_WELD" | "CALIBRATION_HOME") => void;
   setSpeedMultiplier: (v: number) => void;
   setDualArmSync: (enabled: boolean) => void;
@@ -164,7 +165,6 @@ export function useAutoDemoDirector(callbacks: DirectorCallbacks) {
     activeRef.current = false;
     demoCameraRef.current.active = false;
     setAutoDemoActive(false);
-    setCleanRecordingMode(false);
     setDemoUi((prev) => ({ ...prev, active: false }));
   }, []);
 
@@ -173,6 +173,7 @@ export function useAutoDemoDirector(callbacks: DirectorCallbacks) {
     cb.returnToLive();
     cb.resetAllFaults();
     cb.setFirmwareOpen(false);
+    cb.setMode("AUTO_TRAJECTORY");
     cb.setPreset("PICK_AND_PLACE");
     cb.setSpeedMultiplier(1.35);
     cb.setDualArmSync(false);
@@ -256,6 +257,7 @@ export function useAutoDemoDirector(callbacks: DirectorCallbacks) {
           cb.setMultiObstacleGauntlet(false);
           cb.setObstacleActive(false);
           cb.setThemeId("KUKA_ORANGE");
+          cb.setMode("AUTO_TRAJECTORY");
           cb.setPreset("PICK_AND_PLACE");
           cb.setSpeedMultiplier(1.35);
         } else if (sIdx === 1) {
