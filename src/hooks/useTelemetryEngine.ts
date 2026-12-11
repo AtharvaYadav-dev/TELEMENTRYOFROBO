@@ -357,7 +357,7 @@ function compactFrame(frame: TelemetryFrame): TelemetryFrame {
 export function useTelemetryEngine() {
   const [mode, setModeState] = useState<OperatingMode>("AUTO_TRAJECTORY");
   const [preset, setPresetState] = useState<TrajectoryPreset>("PICK_AND_PLACE");
-  const [speedMultiplier, setSpeedMultiplierState] = useState<number>(1.0);
+  const [speedMultiplier, setSpeedMultiplierState] = useState<number>(1.15);
   const [payloadMassKg, setPayloadMassKgState] = useState<number>(1.5);
   const [xrayMode, setXrayModeState] = useState<boolean>(false);
   const [clickIkEnabled, setClickIkEnabledState] = useState<boolean>(false);
@@ -465,7 +465,7 @@ export function useTelemetryEngine() {
     laserActive: false,
     gripperClosed: false,
     workpiecePhase: "AT_A",
-    speedMultiplier: 1.0,
+    speedMultiplier: 1.15,
     payloadMassKg: 1.5,
     xrayMode: false,
     clickIkEnabled: false,

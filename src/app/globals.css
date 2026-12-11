@@ -79,9 +79,10 @@ body {
   right: 3px;
 }
 
-/* Clean Recording Mode ('H' key or Auto Demo) hides dev overlays for crisp screen capture */
-.clean-recording-mode nextjs-portal,
-.clean-recording-mode [data-nextjs-toast] {
+/* Hide Next.js floating dev indicator portal cleanly so left dock controls are never overlapped */
+nextjs-portal,
+[data-nextjs-toast],
+#__next-build-watcher {
   display: none !important;
 }
 
